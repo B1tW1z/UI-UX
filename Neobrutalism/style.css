@@ -1,0 +1,454 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #FF6B6B;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    z-index: 10;
+}
+
+.login-box {
+    background: #FFFFFF;
+    border: 8px solid #000000;
+    box-shadow: 
+        12px 12px 0px #000000,
+        -4px -4px 0px #4ECDC4,
+        4px 4px 0px #FFE66D;
+    padding: 40px;
+    position: relative;
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease;
+}
+
+.login-box:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h1 {
+    font-size: 48px;
+    font-weight: 900;
+    color: #000000;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: #FFE66D;
+    display: inline-block;
+    padding: 10px 20px;
+    border: 4px solid #000000;
+    transform: rotate(2deg);
+}
+
+.header-line {
+    width: 100%;
+    height: 8px;
+    background: #4ECDC4;
+    border: 4px solid #000000;
+    margin-top: 20px;
+    transform: rotate(-1deg);
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: #4ECDC4;
+    padding: 5px 10px;
+    border: 3px solid #000000;
+    display: inline-block;
+    transform: rotate(-1deg);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    border: 4px solid #000000;
+    background: #FFFFFF;
+    color: #000000;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.input-group input:focus {
+    background: #FFE66D;
+    transform: translateX(5px);
+    box-shadow: 8px 8px 0px #000000;
+}
+
+.input-group input::placeholder {
+    color: #666666;
+    font-weight: 400;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 10px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    border: 3px solid #000000;
+    background: #FFFFFF;
+    cursor: pointer;
+    appearance: none;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.checkbox-group input[type="checkbox"]:checked {
+    background: #4ECDC4;
+}
+
+.checkbox-group input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: -2px;
+    left: 2px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000000;
+}
+
+.checkbox-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 20px;
+    font-size: 18px;
+    font-weight: 900;
+    font-family: 'Courier New', monospace;
+    color: #FFFFFF;
+    background: #000000;
+    border: 4px solid #000000;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-btn:hover {
+    background: #FF6B6B;
+    color: #000000;
+    transform: translateY(-4px);
+    box-shadow: 8px 8px 0px #000000;
+}
+
+.login-btn:active {
+    transform: translateY(0);
+    box-shadow: 4px 4px 0px #000000;
+}
+
+.links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    gap: 15px;
+}
+
+.links a {
+    font-size: 12px;
+    font-weight: 700;
+    color: #000000;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 8px 12px;
+    border: 3px solid #000000;
+    background: #FFE66D;
+    transition: all 0.3s ease;
+    flex: 1;
+    text-align: center;
+}
+
+.links a:hover {
+    background: #4ECDC4;
+    transform: rotate(-2deg) scale(1.05);
+    box-shadow: 4px 4px 0px #000000;
+}
+
+.decorative-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.square {
+    position: absolute;
+    border: 4px solid #000000;
+}
+
+.square-1 {
+    width: 80px;
+    height: 80px;
+    background: #4ECDC4;
+    top: 10%;
+    left: 5%;
+    transform: rotate(15deg);
+}
+
+.square-2 {
+    width: 60px;
+    height: 60px;
+    background: #FFE66D;
+    top: 70%;
+    right: 10%;
+    transform: rotate(-20deg);
+}
+
+.square-3 {
+    width: 40px;
+    height: 40px;
+    background: #FF6B6B;
+    top: 20%;
+    right: 15%;
+    transform: rotate(45deg);
+}
+
+.circle {
+    position: absolute;
+    border: 4px solid #000000;
+    border-radius: 50%;
+}
+
+.circle-1 {
+    width: 100px;
+    height: 100px;
+    background: #FFE66D;
+    bottom: 15%;
+    left: 8%;
+    transform: rotate(-10deg);
+}
+
+.circle-2 {
+    width: 70px;
+    height: 70px;
+    background: #4ECDC4;
+    top: 15%;
+    right: 5%;
+    transform: rotate(25deg);
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .login-box {
+        padding: 30px 20px;
+        transform: rotate(-1deg);
+    }
+    
+    .login-header h1 {
+        font-size: 36px;
+        padding: 8px 16px;
+    }
+    
+    .input-group input {
+        padding: 12px;
+        font-size: 14px;
+    }
+    
+    .login-btn {
+        padding: 16px;
+        font-size: 16px;
+    }
+    
+    .links {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .square-1, .square-2, .square-3 {
+        display: none;
+    }
+    
+    .circle-1, .circle-2 {
+        display: none;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(15deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(20deg);
+    }
+}
+
+.square-1 {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.circle-2 {
+    animation: spin 8s linear infinite;
+}
+
+/* Signup Page Styles */
+.signup-box {
+    background: #FFFFFF;
+    border: 8px solid #000000;
+    box-shadow: 
+        12px 12px 0px #000000,
+        -4px -4px 0px #FFE66D,
+        4px 4px 0px #4ECDC4;
+    padding: 40px;
+    position: relative;
+    transform: rotate(2deg);
+    transition: transform 0.3s ease;
+}
+
+.signup-box:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.signup-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.signup-header h1 {
+    font-size: 42px;
+    font-weight: 900;
+    color: #000000;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: #4ECDC4;
+    display: inline-block;
+    padding: 10px 20px;
+    border: 4px solid #000000;
+    transform: rotate(-2deg);
+}
+
+.signup-btn {
+    width: 100%;
+    padding: 20px;
+    font-size: 18px;
+    font-weight: 900;
+    font-family: 'Courier New', monospace;
+    color: #FFFFFF;
+    background: #000000;
+    border: 4px solid #000000;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.signup-btn:hover {
+    background: #4ECDC4;
+    color: #000000;
+    transform: translateY(-4px);
+    box-shadow: 8px 8px 0px #000000;
+}
+
+.signup-btn:active {
+    transform: translateY(0);
+    box-shadow: 4px 4px 0px #000000;
+}
+
+.square-4 {
+    width: 50px;
+    height: 50px;
+    background: #FFE66D;
+    top: 50%;
+    left: 10%;
+    transform: rotate(-30deg);
+}
+
+.triangle {
+    position: absolute;
+    border-style: solid;
+}
+
+.triangle-1 {
+    width: 0;
+    height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 52px solid #FF6B6B;
+    border: 4px solid #000000;
+    background: #FF6B6B;
+    top: 60%;
+    right: 8%;
+    transform: rotate(15deg);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+@media (max-width: 600px) {
+    .signup-box {
+        padding: 30px 20px;
+        transform: rotate(1deg);
+    }
+    
+    .signup-header h1 {
+        font-size: 32px;
+        padding: 8px 16px;
+    }
+    
+    .square-4 {
+        display: none;
+    }
+    
+    .triangle-1 {
+        display: none;
+    }
+}
